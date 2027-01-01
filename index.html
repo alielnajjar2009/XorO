@@ -29,7 +29,6 @@
       --border: #cbd5e1;
     }
 
-    /* خلفية اللاعب الكاملة (تُطبق على لوحة اللاعب والواجهة الرئيسية بالكامل) */
     .player-board-theme {
       transition: background 0.3s ease;
     }
@@ -96,7 +95,6 @@
     }
     input:focus { border-color: var(--primary); }
 
-    /* ===== شاشة الدخول ===== */
     #authScreen {
       min-height: 100vh;
       display: flex;
@@ -114,10 +112,7 @@
       padding: 28px;
       box-shadow: 0 20px 50px rgba(0,0,0,0.4);
     }
-    .auth-header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
+    .auth-header { text-align: center; margin-bottom: 24px; }
     .auth-header h1 { font-size: 26px; margin-bottom: 6px; }
     .auth-header p { color: var(--muted); font-size: 14px; }
     .auth-grid {
@@ -125,9 +120,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 20px;
     }
-    @media (max-width: 680px) {
-      .auth-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 680px) { .auth-grid { grid-template-columns: 1fr; } }
     .auth-card {
       background: rgba(15, 23, 42, 0.45);
       border: 1px solid var(--border);
@@ -150,7 +143,6 @@
       padding: 12px 24px;
     }
 
-    /* ===== الشريط العلوي (بدون قائمة جانبية) ===== */
     header.topbar {
       position: sticky;
       top: 0;
@@ -202,16 +194,12 @@
     }
     .pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* ===== الحاوية الرئيسية (تأخذ كامل العرض بدون شريط جانبي) ===== */
     main#mainArea {
       flex: 1;
       width: 100%;
       padding: 22px 16px 40px;
     }
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1120px; margin: 0 auto; }
     .panel {
       background: rgba(30, 41, 59, 0.88);
       backdrop-filter: blur(6px);
@@ -232,7 +220,6 @@
       gap: 10px;
     }
 
-    /* شبكة الألعاب */
     .games-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -264,7 +251,6 @@
       font-weight: 700;
     }
 
-    /* لوحة لعبة XO */
     .xo-controls {
       display: flex;
       flex-wrap: wrap;
@@ -296,7 +282,6 @@
     .xo-cell.x { color: #38bdf8; }
     .xo-cell.o { color: #f43f5e; }
 
-    /* المهام */
     .tabs { display: flex; gap: 10px; margin-bottom: 16px; }
     .mission-list { display: flex; flex-direction: column; gap: 10px; }
     .mission-item {
@@ -322,7 +307,6 @@
     }
     .progress-fill { height: 100%; background: var(--success); transition: width 0.25s; }
 
-    /* المتجر */
     .shop-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -347,7 +331,6 @@
     }
     .shop-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
 
-    /* رسالة الترقية في منتصف الشاشة */
     #levelUpOverlay {
       position: fixed;
       inset: 0;
@@ -377,7 +360,6 @@
     .levelup-box h2 { color: var(--warning); margin-bottom: 8px; }
     .levelup-box p { color: #e2e8f0; margin-bottom: 18px; line-height: 1.6; }
 
-    /* تنبيه صغير */
     #toast {
       position: fixed;
       bottom: 20px;
@@ -413,7 +395,6 @@
 </head>
 <body>
 
-  <!-- ===== 1. شاشة تسجيل الدخول (بدون تصنيف أو لوحة صدارة) ===== -->
   <section id="authScreen">
     <div class="auth-wrapper">
       <div class="auth-header">
@@ -438,14 +419,12 @@
         </div>
       </div>
 
-      <!-- زر الدخول كضيف في المنتصف أسفل النماذج -->
       <div class="guest-row">
         <button class="btn-warning" onclick="handleGuest()">👤 الدخول كضيف</button>
       </div>
     </div>
   </section>
 
-  <!-- ===== 2. واجهة المنصة الرئيسية ===== -->
   <div id="appShell" class="hidden">
     <header class="topbar">
       <div class="brand" onclick="showPage('games')">
@@ -464,11 +443,9 @@
       </div>
     </header>
 
-    <!-- هذه المنطقة تأخذ الخلفية الكاملة التي يشتريها اللاعب من المتجر -->
     <main id="mainArea" class="player-board-theme theme-default">
       <div class="container">
 
-        <!-- صفحة الألعاب -->
         <section id="page-games">
           <div class="panel">
             <div class="section-title">
@@ -515,7 +492,6 @@
           </div>
         </section>
 
-        <!-- صفحة لعبة XO -->
         <section id="page-xo" class="hidden">
           <div class="panel">
             <div class="section-title">
@@ -538,7 +514,6 @@
           </div>
         </section>
 
-        <!-- صفحة المهام المستقلة -->
         <section id="page-missions" class="hidden">
           <div class="panel">
             <div class="section-title">
@@ -556,7 +531,6 @@
           </div>
         </section>
 
-        <!-- صفحة المتجر والخلفيات المستقلة -->
         <section id="page-shop" class="hidden">
           <div class="panel">
             <div class="section-title">
@@ -570,7 +544,6 @@
           </div>
         </section>
 
-        <!-- صفحة الملف الشخصي -->
         <section id="page-profile" class="hidden">
           <div class="panel">
             <div class="section-title">
@@ -594,7 +567,6 @@
     </main>
   </div>
 
-  <!-- رسالة الترقية في منتصف الشاشة -->
   <div id="levelUpOverlay" class="hidden">
     <div class="levelup-box">
       <div class="trophy">🏆</div>
@@ -607,7 +579,6 @@
   <div id="toast" class="hidden"></div>
 
   <script>
-    // ===== المؤثرات الصوتية التفاعلية (Web Audio API) =====
     let audioCtx = null;
     function playSound(type) {
       try {
@@ -649,7 +620,6 @@
       } catch (e) {}
     }
 
-    // ===== الرتب الثمانية والمكافآت =====
     const RANKS = [
       { name: 'جديد', minXP: 0, reward: 0 },
       { name: 'مبتدئ', minXP: 50, reward: 10 },
@@ -669,7 +639,6 @@
       { id: 'theme-ocean', name: 'أعماق المحيط', price: 70, cls: 'theme-ocean', label: 'محيط' }
     ];
 
-    // ===== قناع البريد الإلكتروني (أول 3 حروف فقط) =====
     function maskEmail(email) {
       if (!email || email === 'guest') return 'جلسة ضيف مؤقتة';
       const parts = email.split('@');
@@ -728,7 +697,6 @@
       ];
     }
 
-    // ===== إدارة المستخدمين والحفظ المحلي =====
     let currentUser = null;
     let isGuest = false;
     let missionTab = 'daily';
@@ -781,7 +749,7 @@
         name,
         email,
         pass,
-        balance: 50, // هدية ترحيبية 50 جنيهاً لكل لاعب جديد
+        balance: 50,
         xp: 0,
         rankIdx: 0,
         aiWins: 0,
@@ -939,7 +907,6 @@
       playSound('click');
     }
 
-    // ===== صفحة المهام =====
     function switchMissionTab(tab) {
       missionTab = tab;
       document.getElementById('tabDaily').className = tab === 'daily' ? 'btn-primary' : 'btn-ghost';
@@ -989,7 +956,6 @@
       showToast(`حصلت على ${m.reward} جنيهاً!`);
     }
 
-    // ===== صفحة المتجر =====
     function renderShop() {
       const grid = document.getElementById('shopGrid');
       grid.innerHTML = '';
@@ -1041,7 +1007,6 @@
       showToast('تم تغيير خلفية المنصة بنجاح');
     }
 
-    // ===== لعبة إكس أو (XO) =====
     let board = Array(9).fill('');
     let turn = 'X';
     let gameOver = false;
@@ -1150,7 +1115,6 @@
         return;
       }
 
-      // مباريات ضد الكمبيوتر فقط
       advanceMission('ai_play', 1);
       if (res === 'X') {
         playSound('win');
